@@ -15,7 +15,6 @@ body {
     position: relative;
 }
 
-/* Fondo de estrellas */
 #cielo-estrellas {
     position: fixed;
     inset: 0;
@@ -25,7 +24,6 @@ body {
     pointer-events: none;
 }
 
-/* Auroras sutiles */
 .brillo-aurora {
     position: fixed;
     border-radius: 50%;
@@ -64,7 +62,6 @@ body {
     color: #ffffff;
 }
 
-/* Efecto brillo dorado en el título */
 .titulo-oro {
     background: linear-gradient(120deg, #ffffff 20%, #f5da93 50%, #ffffff 80%);
     background-size: 200% auto;
@@ -103,7 +100,6 @@ body {
     line-height: 1.65;
 }
 
-/* Tarjeta efecto cristal */
 .card-cristal {
     background: rgba(13, 20, 38, 0.72);
     backdrop-filter: blur(14px);
@@ -117,7 +113,6 @@ body {
     box-shadow: 0 0 40px rgba(240, 208, 132, 0.1), 0 20px 45px rgba(0, 0, 0, 0.6);
 }
 
-/* Cajas del contador */
 .caja-tiempo {
     background: rgba(6, 9, 19, 0.65);
     border: 1px solid rgba(240, 208, 132, 0.22);
@@ -140,7 +135,6 @@ body {
     letter-spacing: 0.08em;
 }
 
-/* Botones */
 .btn-dorado {
     background: linear-gradient(135deg, var(--dorado), var(--dorado-fuerte));
     color: #0b1120;
@@ -178,7 +172,6 @@ body {
     color: #ffffff;
 }
 
-/* Píldora de la canción + ecualizador */
 .btn-cancion {
     display: inline-flex;
     align-items: center;
@@ -243,7 +236,6 @@ body {
     }
 }
 
-/* Carrusel Polaroid limpio */
 .marco-foto {
     background: #0d1426;
     padding: 10px 10px 16px 10px;
@@ -292,7 +284,6 @@ body {
     transform: scale(1.2);
 }
 
-/* Insignia especial Licenciada */
 .card-logro {
     background: linear-gradient(145deg, rgba(240, 208, 132, 0.14), rgba(13, 20, 38, 0.85));
     border: 1px solid rgba(240, 208, 132, 0.4);
@@ -305,7 +296,6 @@ body {
     line-height: 1;
 }
 
-/* Carta */
 .saludo-carta {
     font-family: 'Playfair Display', serif;
     font-size: 1.35rem !important;
@@ -349,7 +339,6 @@ body {
     color: var(--dorado);
 }
 
-/* Modal y Karaoke sincronizado */
 .modal-cristal {
     background: rgba(10, 16, 32, 0.96);
     backdrop-filter: blur(16px);
@@ -374,27 +363,26 @@ body {
 }
 
 .karaoke-linea {
-    padding: 12px 14px;
+    padding: 14px 16px;
     margin-bottom: 10px;
     border-radius: 12px;
     border-left: 3px solid transparent;
     background: rgba(255, 255, 255, 0.02);
-    opacity: 0.45;
+    opacity: 0.35;
     cursor: pointer;
-    transition: all 0.35s ease;
+    transition: opacity 0.4s ease, transform 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;
 }
 
 .karaoke-linea:hover {
-    opacity: 0.8;
-    background: rgba(255, 255, 255, 0.05);
+    opacity: 0.78;
 }
 
 .karaoke-linea.activa {
     opacity: 1;
-    background: rgba(240, 208, 132, 0.14);
+    background: linear-gradient(135deg, rgba(240, 208, 132, 0.16), rgba(15, 23, 42, 0.78));
     border-left-color: var(--dorado);
     transform: scale(1.015);
-    box-shadow: 0 0 22px rgba(240, 208, 132, 0.14);
+    box-shadow: 0 0 26px rgba(240, 208, 132, 0.18);
 }
 
 .karaoke-jp {
@@ -413,7 +401,16 @@ body {
     font-weight: 500;
 }
 
-/* Botón flotante de música */
+.karaoke-linea.activa .karaoke-jp {
+    color: #ffe6a3;
+    text-shadow: 0 0 10px rgba(240, 208, 132, 0.45);
+}
+
+.karaoke-linea.activa .karaoke-es {
+    color: #ffffff;
+    text-shadow: 0 0 12px rgba(255, 255, 255, 0.28);
+}
+
 .btn-music {
     position: fixed;
     bottom: 20px;
@@ -429,7 +426,6 @@ body {
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
 }
 
-/* Animaciones */
 .animar-entrada {
     animation: aparecer 0.85s ease forwards;
 }
@@ -446,7 +442,6 @@ body {
     }
 }
 
-/* Diseño de 2 columnas con fotos fijas en pantallas grandes */
 @media (min-width: 992px) {
     .columna-fija {
         position: sticky;

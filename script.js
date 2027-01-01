@@ -1,6 +1,5 @@
-
 const MODO_PRUEBA = false;
-
+const ADELANTO_SEGUNDOS = 1;
 const FECHA_OBJETIVO = new Date("2027-01-01T00:00:00-05:00").getTime();
 
 const elHoras = document.getElementById("horas");
@@ -17,7 +16,6 @@ const btnKaraokeInicio = document.getElementById("btn-karaoke-inicio");
 const btnKaraokeToggle = document.getElementById("btn-karaoke-toggle");
 const karaokeTiempo = document.getElementById("karaoke-tiempo");
 const karaokeLista = document.getElementById("karaoke-lista");
-
 
 const LETRA_SINCRONIZADA = [
     { t: 0, jp: "♪ (Introducción — more than words) ♪", es: "Escucha con calma… esta canción es para ti ✨" },
@@ -40,8 +38,12 @@ const LETRA_SINCRONIZADA = [
     { t: 252, jp: "Just be by your side / And give you more than words", es: "Siempre voy a estar a tu lado, demostrándotelo con más que palabras ❤️" }
 ];
 
+let nodosKaraoke = [];
+
 function renderizarLetra() {
     karaokeLista.innerHTML = "";
+    nodosKaraoke = [];
+
     LETRA_SINCRONIZADA.forEach((linea, index) => {
         const div = document.createElement("div");
         div.className = "karaoke-linea";
@@ -50,11 +52,14 @@ function renderizarLetra() {
       <span class="karaoke-jp">${linea.jp}</span>
       <span class="karaoke-es">${linea.es}</span>
     `;
+
         div.addEventListener("click", () => {
             audioLocal.currentTime = linea.t;
             reproducirMusica(false);
         });
+
         karaokeLista.appendChild(div);
+        nodosKaraoke.push(div);
     });
 }
 
@@ -78,7 +83,7 @@ function reproducirMusica(desdeInicio = false) {
     }
     audioLocal.play()
         .then(() => actualizarEstadoVisualMusica(true))
-        .catch((err) => console.error("Error al reproducir musica.mp3:", err));
+        .catch((err) => console.error(err));
 }
 
 function pausarMusica() {
@@ -96,9 +101,11 @@ audioLocal.addEventListener("timeupdate", () => {
     const t = audioLocal.currentTime || 0;
     karaokeTiempo.textContent = formatearTiempo(t);
 
+    const tAjustado = t + ADELANTO_SEGUNDOS;
     let nuevoIndice = 0;
+
     for (let i = 0; i < LETRA_SINCRONIZADA.length; i++) {
-        if (t >= LETRA_SINCRONIZADA[i].t) {
+        if (tAjustado >= LETRA_SINCRONIZADA[i].t) {
             nuevoIndice = i;
         } else {
             break;
@@ -106,19 +113,18 @@ audioLocal.addEventListener("timeupdate", () => {
     }
 
     if (nuevoIndice !== indiceActivoActual) {
-        indiceActivoActual = nuevoIndice;
-        const items = karaokeLista.querySelectorAll(".karaoke-linea");
-        items.forEach((el, idx) => {
-            el.classList.toggle("activa", idx === nuevoIndice);
-        });
+        if (indiceActivoActual >= 0 && nodosKaraoke[indiceActivoActual]) {
+            nodosKaraoke[indiceActivoActual].classList.remove("activa");
+        }
 
-        const activo = items[nuevoIndice];
-        if (activo) {
-            activo.scrollIntoView({ behavior: "smooth", block: "center" });
+        indiceActivoActual = nuevoIndice;
+        const actual = nodosKaraoke[nuevoIndice];
+        if (actual) {
+            actual.classList.add("activa");
+            actual.scrollIntoView({ behavior: "smooth", block: "center" });
         }
     }
 });
-
 
 function habilitarBoton() {
     elHoras.textContent = "00";
@@ -160,9 +166,6 @@ function lanzarFuegos() {
     }, 300);
 }
 
-/* =========================================================
-   4. EVENTOS
-   ========================================================= */
 btnAbrir.addEventListener("click", () => {
     vistaContador.classList.add("d-none");
     vistaCarta.classList.remove("d-none");
@@ -185,9 +188,6 @@ btnKaraokeToggle.addEventListener("click", () => {
     else reproducirMusica(false);
 });
 
-/* =========================================================
-   5. CIELO ESTRELLADO ANIMADO + ESTRELLAS FUGACES
-   ========================================================= */
 function iniciarEstrellas() {
     const canvas = document.getElementById("cielo-estrellas");
     const ctx = canvas.getContext("2d");
