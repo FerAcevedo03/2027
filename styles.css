@@ -1,0 +1,465 @@
+:root {
+    --fondo-noche: #060913;
+    --dorado: #f0d084;
+    --dorado-fuerte: #cfa049;
+    --texto: #f1f5f9;
+    --texto-suave: #cbd5e1;
+}
+
+body {
+    background: var(--fondo-noche);
+    color: var(--texto);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Fondo de estrellas */
+#cielo-estrellas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    pointer-events: none;
+}
+
+/* Auroras sutiles */
+.brillo-aurora {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(95px);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.25;
+}
+
+.aurora-1 {
+    width: 380px;
+    height: 380px;
+    background: #253d7a;
+    top: -100px;
+    left: -80px;
+}
+
+.aurora-2 {
+    width: 340px;
+    height: 340px;
+    background: #8a6424;
+    bottom: -120px;
+    right: -80px;
+}
+
+.contenedor-contador {
+    max-width: 460px;
+}
+
+.contenedor-carta {
+    max-width: 1020px;
+}
+
+.titulo-serif {
+    font-family: 'Playfair Display', serif;
+    color: #ffffff;
+}
+
+/* Efecto brillo dorado en el título */
+.titulo-oro {
+    background: linear-gradient(120deg, #ffffff 20%, #f5da93 50%, #ffffff 80%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: brillarTexto 6s linear infinite;
+}
+
+@keyframes brillarTexto {
+    to {
+        background-position: 200% center;
+    }
+}
+
+.sello-superior {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    color: var(--dorado);
+    background: rgba(240, 208, 132, 0.1);
+    border: 1px solid rgba(240, 208, 132, 0.28);
+    padding: 5px 14px;
+    border-radius: 50px;
+}
+
+.etiqueta-dorada {
+    color: var(--dorado);
+    font-size: 0.76rem;
+    letter-spacing: 0.18em;
+    font-weight: 600;
+}
+
+.texto-suave {
+    color: var(--texto-suave);
+    font-size: 0.96rem;
+    line-height: 1.65;
+}
+
+/* Tarjeta efecto cristal */
+.card-cristal {
+    background: rgba(13, 20, 38, 0.72);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(240, 208, 132, 0.22);
+    border-radius: 22px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+}
+
+.borde-brillo {
+    box-shadow: 0 0 40px rgba(240, 208, 132, 0.1), 0 20px 45px rgba(0, 0, 0, 0.6);
+}
+
+/* Cajas del contador */
+.caja-tiempo {
+    background: rgba(6, 9, 19, 0.65);
+    border: 1px solid rgba(240, 208, 132, 0.22);
+    border-radius: 14px;
+    padding: 14px 8px;
+}
+
+.caja-tiempo span {
+    display: block;
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--dorado);
+    line-height: 1.1;
+}
+
+.caja-tiempo small {
+    font-size: 0.72rem;
+    color: var(--texto-suave);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+/* Botones */
+.btn-dorado {
+    background: linear-gradient(135deg, var(--dorado), var(--dorado-fuerte));
+    color: #0b1120;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(207, 160, 73, 0.25);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-dorado:hover:not(:disabled) {
+    transform: translateY(-2px);
+    color: #0b1120;
+    box-shadow: 0 10px 26px rgba(207, 160, 73, 0.38);
+}
+
+.btn-dorado:disabled {
+    background: rgba(255, 255, 255, 0.1);
+    color: #94a3b8;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.btn-borde-dorado {
+    background: rgba(240, 208, 132, 0.08);
+    border: 1px solid rgba(240, 208, 132, 0.35);
+    color: var(--dorado);
+    font-weight: 500;
+    border-radius: 12px;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.btn-borde-dorado:hover {
+    background: rgba(240, 208, 132, 0.18);
+    color: #ffffff;
+}
+
+/* Píldora de la canción + ecualizador */
+.btn-cancion {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(240, 208, 132, 0.1);
+    border: 1px solid rgba(240, 208, 132, 0.35);
+    color: var(--texto);
+    border-radius: 50px;
+    padding: 9px 18px;
+    font-size: 0.85rem;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.btn-cancion:hover {
+    background: rgba(240, 208, 132, 0.2);
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.ver-letra-link {
+    color: var(--dorado);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 14px;
+}
+
+.eq-bars i {
+    display: block;
+    width: 3px;
+    height: 5px;
+    background: var(--dorado);
+    border-radius: 2px;
+}
+
+.eq-bars.sonando i:nth-child(1) {
+    animation: eq 0.8s ease-in-out infinite;
+}
+
+.eq-bars.sonando i:nth-child(2) {
+    animation: eq 0.6s ease-in-out infinite 0.15s;
+}
+
+.eq-bars.sonando i:nth-child(3) {
+    animation: eq 0.9s ease-in-out infinite 0.3s;
+}
+
+@keyframes eq {
+
+    0%,
+    100% {
+        height: 4px;
+    }
+
+    50% {
+        height: 14px;
+    }
+}
+
+/* Carrusel Polaroid limpio */
+.marco-foto {
+    background: #0d1426;
+    padding: 10px 10px 16px 10px;
+    border-radius: 14px;
+    border: 1px solid rgba(240, 208, 132, 0.14);
+}
+
+.marco-foto img {
+    height: 400px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.pos-top {
+    object-position: center 20%;
+}
+
+.pie-foto {
+    margin: 14px 8px 0 8px;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.94rem;
+    color: #e2e8f0;
+    font-style: italic;
+}
+
+#carruselFotos .carousel-indicators {
+    position: static;
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+#carruselFotos .carousel-indicators [data-bs-target] {
+    background-color: var(--dorado);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    opacity: 0.35;
+}
+
+#carruselFotos .carousel-indicators .active {
+    opacity: 1;
+    transform: scale(1.2);
+}
+
+/* Insignia especial Licenciada */
+.card-logro {
+    background: linear-gradient(145deg, rgba(240, 208, 132, 0.14), rgba(13, 20, 38, 0.85));
+    border: 1px solid rgba(240, 208, 132, 0.4);
+    border-radius: 22px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.icono-logro {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+/* Carta */
+.saludo-carta {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem !important;
+    color: var(--dorado) !important;
+}
+
+.carta-cuerpo p {
+    font-size: 1.02rem;
+    line-height: 1.85;
+    color: #e2e8f0;
+    margin-bottom: 1.15rem;
+}
+
+.bloque-destacado {
+    background: rgba(240, 208, 132, 0.08);
+    border-left: 3px solid var(--dorado);
+    padding: 16px 18px;
+    border-radius: 0 12px 12px 0;
+}
+
+.bloque-destacado strong {
+    color: var(--dorado);
+}
+
+.divisor-dorado {
+    text-align: center;
+    color: var(--dorado);
+    opacity: 0.65;
+    letter-spacing: 0.5em;
+}
+
+.firma {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem !important;
+    color: #ffffff !important;
+}
+
+.firma span {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.95rem;
+    color: var(--dorado);
+}
+
+/* Modal y Karaoke sincronizado */
+.modal-cristal {
+    background: rgba(10, 16, 32, 0.96);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(240, 208, 132, 0.3);
+    border-radius: 22px;
+    color: var(--texto);
+    padding: 8px;
+}
+
+.panel-karaoke-controles {
+    background: rgba(240, 208, 132, 0.07);
+    border: 1px solid rgba(240, 208, 132, 0.22);
+    border-radius: 14px;
+}
+
+.karaoke-lista {
+    max-height: 46vh;
+    overflow-y: auto;
+    padding-right: 6px;
+    scroll-behavior: smooth;
+}
+
+.karaoke-linea {
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    border-left: 3px solid transparent;
+    background: rgba(255, 255, 255, 0.02);
+    opacity: 0.45;
+    cursor: pointer;
+    transition: all 0.35s ease;
+}
+
+.karaoke-linea:hover {
+    opacity: 0.8;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.karaoke-linea.activa {
+    opacity: 1;
+    background: rgba(240, 208, 132, 0.14);
+    border-left-color: var(--dorado);
+    transform: scale(1.015);
+    box-shadow: 0 0 22px rgba(240, 208, 132, 0.14);
+}
+
+.karaoke-jp {
+    display: block;
+    font-size: 0.84rem;
+    color: var(--dorado);
+    font-style: italic;
+    margin-bottom: 4px;
+}
+
+.karaoke-es {
+    display: block;
+    font-size: 0.98rem;
+    color: #ffffff;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+/* Botón flotante de música */
+.btn-music {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid rgba(240, 208, 132, 0.45);
+    background: rgba(10, 16, 32, 0.9);
+    color: #fff;
+    font-size: 1.2rem;
+    z-index: 1040;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+/* Animaciones */
+.animar-entrada {
+    animation: aparecer 0.85s ease forwards;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Diseño de 2 columnas con fotos fijas en pantallas grandes */
+@media (min-width: 992px) {
+    .columna-fija {
+        position: sticky;
+        top: 24px;
+    }
+
+    .marco-foto img {
+        height: 360px;
+    }
+}
+
+@media (max-width: 576px) {
+    .marco-foto img {
+        height: 320px;
+    }
+}

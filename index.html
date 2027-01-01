@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti, Abby ✨</title>
+
+    <!-- Bootstrap 5.3 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Fuentes -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Fondo animado de cielo estrellado -->
+    <canvas id="cielo-estrellas"></canvas>
+    <div class="brillo-aurora aurora-1"></div>
+    <div class="brillo-aurora aurora-2"></div>
+
+    <!-- Audio local (asegúrate de tener musica.mp3 en la raíz junto a index.html) -->
+    <audio id="audio-local" src="musica.mp3" preload="auto"></audio>
+
+    <!-- Botón flotante de música -->
+    <button id="btn-music" class="btn-music d-none" aria-label="Pausar o reproducir música">
+        🔊
+    </button>
+
+    <!-- PANTALLA 1: CUENTA REGRESIVA -->
+    <main id="vista-contador" class="min-vh-100 d-flex align-items-center justify-content-center p-3">
+        <div class="card-cristal borde-brillo contenedor-contador text-center p-4 p-md-5 w-100">
+            <div class="sello-superior mb-3">✦ 2026 → 2027 ✦</div>
+            <p class="etiqueta-dorada mb-2">CÁPSULA DE MEDIANOCHE</p>
+            <h1 class="titulo-serif titulo-oro mb-3">Para ti, Abby</h1>
+            <p class="texto-suave mb-4">
+                Te preparé un pequeño detalle para empezar juntos este nuevo año. Cuando el reloj llegue a cero, podrás
+                abrirlo.
+            </p>
+
+            <!-- Reloj -->
+            <div class="row g-2 justify-content-center mb-4">
+                <div class="col-4">
+                    <div class="caja-tiempo">
+                        <span id="horas">00</span>
+                        <small>Horas</small>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="caja-tiempo">
+                        <span id="minutos">00</span>
+                        <small>Min</small>
+                    </div>
+                </div>
+                <div class="col-4">
+                    <div class="caja-tiempo">
+                        <span id="segundos">00</span>
+                        <small>Seg</small>
+                    </div>
+                </div>
+            </div>
+
+            <button id="btn-abrir" class="btn btn-dorado w-100 py-3" disabled>
+                🔒 Aún no es medianoche...
+            </button>
+        </div>
+    </main>
+
+    <!-- PANTALLA 2: CARTA, FOTOS Y LETRA -->
+    <section id="vista-carta" class="d-none py-4 py-lg-5 px-3">
+        <div class="container contenedor-carta">
+
+            <!-- Encabezado -->
+            <header class="text-center mb-4 mb-lg-5 animar-entrada">
+                <p class="etiqueta-dorada mb-1">✦ 1 DE ENERO DE 2027 ✦</p>
+                <h1 class="titulo-serif titulo-oro display-5 mb-3">¡Feliz Año Nuevo, mi amor!</h1>
+
+                <!-- Píldora interactiva de la canción con ecualizador -->
+                <button type="button" id="btn-abrir-letra" class="btn btn-cancion" data-bs-toggle="modal"
+                    data-bs-target="#modalCancion">
+                    <span id="eq-bars" class="eq-bars">
+                        <i></i><i></i><i></i>
+                    </span>
+                    <span>more than words</span> · <strong class="ver-letra-link">Ver significado y letra</strong>
+                </button>
+            </header>
+
+            <!-- Diseño de 2 columnas en PC/Monitor y 1 columna en celular -->
+            <div class="row g-4 align-items-start">
+
+                <!-- COLUMNA IZQUIERDA: Fotos + Insignia -->
+                <div class="col-12 col-lg-5 columna-fija animar-entrada">
+
+                    <!-- Carrusel de 7 Fotos -->
+                    <div class="card-cristal p-3 mb-4">
+                        <div id="carruselFotos" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4800">
+
+                            <div class="carousel-inner rounded-3">
+                                <div class="carousel-item active">
+                                    <div class="marco-foto">
+                                        <img src="img/img1.jpg" class="d-block w-100 pos-top" alt="Recuerdo 1">
+                                        <p class="pie-foto">“Mi lugar favorito en el mundo siempre va a ser contigo.”
+                                        </p>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <div class="marco-foto">
+                                        <img src="img/img2.jpg" class="d-block w-100 pos-top" alt="Recuerdo 2">
+                                        <p class="pie-foto">“No sabes cuánto me alegra el día verte sonreír así.”</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <div class="marco-foto">
+                                        <img src="img/img3.jpg" class="d-block w-100 pos-top" alt="Recuerdo 3">
+                                        <p class="pie-foto">“Por mil salidas más donde no paremos de reír juntos.”</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <div class="marco-foto">
+                                        <img src="img/img4.jpg" class="d-block w-100 pos-top" alt="Recuerdo 4">
+                                        <p class="pie-foto">“De los recuerdos más bonitos que me dejó este 2026.”</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <div class="marco-foto">
+                                        <img src="img/img5.jpg" class="d-block w-100 pos-top" alt="Recuerdo 5">
+                                        <p class="pie-foto">“Gracias por hacer que hasta los días simples sean
+                                            especiales.”</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <div class="marco-foto">
+                                        <img src="img/img6.jpg" class="d-block w-100 pos-top" alt="Recuerdo 6">
+                                        <p class="pie-foto">“Qué orgullo cerrar el año de la mano de mi nueva licenciada
+                                            ✨”</p>
+                                    </div>
+                                </div>
+                                <div class="carousel-item">
+                                    <div class="marco-foto">
+                                        <img src="img/img7.jpg" class="d-block w-100 pos-top" alt="Recuerdo 7">
+                                        <p class="pie-foto">“Por un 2027 lleno de más momentos así. Te amo muchísimo ❤️”
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="carousel-control-prev" type="button" data-bs-target="#carruselFotos"
+                                data-bs-slide="prev">
+                                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Anterior</span>
+                            </button>
+                            <button class="carousel-control-next" type="button" data-bs-target="#carruselFotos"
+                                data-bs-slide="next">
+                                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                <span class="visually-hidden">Siguiente</span>
+                            </button>
+
+                            <!-- Indicadores -->
+                            <div class="carousel-indicators">
+                                <button type="button" data-bs-target="#carruselFotos" data-bs-slide-to="0"
+                                    class="active" aria-current="true" aria-label="Foto 1"></button>
+                                <button type="button" data-bs-target="#carruselFotos" data-bs-slide-to="1"
+                                    aria-label="Foto 2"></button>
+                                <button type="button" data-bs-target="#carruselFotos" data-bs-slide-to="2"
+                                    aria-label="Foto 3"></button>
+                                <button type="button" data-bs-target="#carruselFotos" data-bs-slide-to="3"
+                                    aria-label="Foto 4"></button>
+                                <button type="button" data-bs-target="#carruselFotos" data-bs-slide-to="4"
+                                    aria-label="Foto 5"></button>
+                                <button type="button" data-bs-target="#carruselFotos" data-bs-slide-to="5"
+                                    aria-label="Foto 6"></button>
+                                <button type="button" data-bs-target="#carruselFotos" data-bs-slide-to="6"
+                                    aria-label="Foto 7"></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Insignia especial por su título -->
+                    <div class="card-logro text-center p-4">
+                        <div class="icono-logro mb-2">🎓</div>
+                        <p class="etiqueta-dorada mb-1">MI NÚMERO UNO, SIEMPRE</p>
+                        <h2 class="titulo-serif h4 mb-2">Licenciada en Administración</h2>
+                        <p class="texto-suave mb-0 small">
+                            Sé todo lo que te costó llegar hasta aquí. Verte lograrlo este diciembre fue mi mayor
+                            orgullo del año.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- COLUMNA DERECHA: Carta + Botones -->
+                <div class="col-12 col-lg-7 animar-entrada">
+
+                    <article class="card-cristal p-4 p-md-5 mb-4 carta-cuerpo">
+                        <p class="saludo-carta">Mi amor,</p>
+
+                        <p>
+                            Si estás leyendo esto, ya empezó el 2027 y no quería dejar pasar este momento sin decirte lo
+                            feliz que me hace arrancarlo contigo. Este 2026 nos dejó un montón de recuerdos que no
+                            cambio por nada: nuestras salidas, las risas por cualquier tontería y esos días tranquilos
+                            en los que solo estar a tu lado ya hacía que todo valiera la pena.
+                        </p>
+
+                        <div class="bloque-destacado my-4">
+                            <p class="mb-3">
+                                Pero si hay algo que de verdad me llena el pecho de orgullo, es verte cerrar este
+                                diciembre convertida oficialmente en <strong>Licenciada en Administración</strong>. Yo
+                                sé el camino tan duro que has tenido que recorrer para estar donde estás hoy. Sé que
+                                hubo lágrimas, sufrimiento, cansancio y recaídas en las que sentías que ya no podías
+                                más… pero también vi tu perseverancia, tus subidas de ánimo, tus ganas de volver a
+                                levantarte y todo el amor que le pusiste a cada paso.
+                            </p>
+                            <p class="mb-0">
+                                Por eso quiero que nunca se te olvide algo: <strong>para mí siempre vas a ser la número
+                                    uno</strong>, incluso en esos días en los que tú misma lo dudes. Te admiro
+                                muchísimo, mi licenciada, y no tienes idea de lo orgulloso que estoy de ti.
+                            </p>
+                        </div>
+
+                        <p>
+                            Simplemente gracias por este año, por tu cariño, por tu paciencia y por dejarme acompañarte
+                            en tus días buenos y en los difíciles. Yo te amo con todo lo que soy, y para este 2027 solo
+                            pido seguir caminando a tu lado, cuidándote y viéndote brillar todavía más en esta nueva
+                            etapa.
+                        </p>
+
+                        <div class="divisor-dorado my-4">✦</div>
+
+                        <p class="mb-0 firma text-center">
+                            Te amo muchísimo, Abby.<br>
+                            <span>Por un 2027 increíble juntos ❤️</span>
+                        </p>
+                    </article>
+
+                    <!-- Botones finales -->
+                    <div class="d-flex flex-column flex-sm-row gap-2 justify-content-center pb-4">
+                        <button id="btn-fuegos" class="btn btn-dorado px-4 py-2">
+                            🎆 Lanzar más fuegos artificiales
+                        </button>
+                        <button type="button" class="btn btn-borde-dorado px-4 py-2" data-bs-toggle="modal"
+                            data-bs-target="#modalCancion">
+                            🎵 Leer letra de la canción
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MODAL: SIGNIFICADO + LETRA SINCRONIZADA -->
+    <div class="modal fade" id="modalCancion" tabindex="-1" aria-labelledby="modalCancionLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content modal-cristal">
+
+                <div class="modal-header border-0 pb-2">
+                    <div>
+                        <p class="etiqueta-dorada mb-1">POR QUÉ ELEGÍ ESTA CANCIÓN</p>
+                        <h5 class="modal-title titulo-serif" id="modalCancionLabel">more than words — Hitsujibungaku
+                        </h5>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                        aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body pt-2">
+                    <p class="texto-suave mb-3">
+                        Elegí esta canción porque dice exactamente lo que siento por ti: que incluso cuando la vida se
+                        pone confusa o difícil, quiero estar siempre a tu lado y demostrártelo con hechos, <em>con más
+                            que palabras</em>.
+                    </p>
+
+                    <!-- Controles del modo karaoke sincronizado -->
+                    <div class="panel-karaoke-controles p-3 mb-3">
+                        <p class="small text-light mb-2">
+                            ✨ Si deseas escuchar y leer toda la letra desde el principio mientras se ilumina al ritmo de
+                            la canción, pulsa aquí:
+                        </p>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <button type="button" id="btn-karaoke-inicio" class="btn btn-dorado btn-sm px-3 py-2">
+                                ▶ Empezar canción y letra desde 0:00
+                            </button>
+                            <button type="button" id="btn-karaoke-toggle" class="btn btn-borde-dorado btn-sm px-3 py-2">
+                                ⏯ Pausar / Reanudar
+                            </button>
+                            <span id="karaoke-tiempo" class="ms-auto small etiqueta-dorada">00:00</span>
+                        </div>
+                    </div>
+
+                    <!-- Contenedor de la letra sincronizada -->
+                    <div id="karaoke-lista" class="karaoke-lista"></div>
+                </div>
+
+                <div class="modal-footer border-0 pt-2">
+                    <button type="button" class="btn btn-dorado w-100 py-2" data-bs-dismiss="modal">
+                        Volver a la carta ✨
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
